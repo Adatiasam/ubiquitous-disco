@@ -439,3 +439,34 @@ ul.proof li { margin: 0; }
 @media (min-width: 768px) { .case-copy h3 { font-size: 2.25rem; line-height: 2.5rem; } }
 .case-copy h3 + p { margin-top: var(--s-200); }
 .case-facts { align-self: start; }
+
+/* Datasets available now */
+.ds-grid { display: grid; gap: var(--s-300); }
+@media (min-width: 768px) { .ds-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .ds-grid { grid-template-columns: repeat(3, 1fr); } }
+.ds { display: flex; flex-direction: column; padding: var(--s-400); border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+.ds-k { font-size: .75rem; line-height: 1rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); }
+.ds-n { margin-top: var(--s-200); font: 500 3rem/1 var(--serif); letter-spacing: -0.02em; color: var(--navy); }
+.ds h3 { margin-top: var(--s-200); font-size: 1.5rem; line-height: 2rem; }
+.ds p:not(.ds-k):not(.ds-n) { margin-top: var(--s-100); color: var(--mut); font-size: 1rem; line-height: 1.5rem; }
+.ds.feature { grid-column: 1 / -1; display: grid; gap: var(--s-500); background: var(--navy); border-color: var(--navy); color: var(--white); }
+@media (min-width: 960px) { .ds.feature { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; padding: var(--s-600); } }
+.ds.feature .ds-k { color: var(--gold-light); }
+.ds.feature h3 { color: var(--white); font-size: 1.875rem; line-height: 2.25rem; }
+.ds.feature p:not(.ds-k) { color: var(--mut-dark); font-size: 1.0625rem; line-height: 1.65; }
+.ds-stats { display: grid; grid-template-columns: repeat(2, 1fr); margin: 0; border-top: 1px solid var(--line-dark); }
+.ds-stats > div { padding: var(--s-300) var(--s-200) var(--s-300) 0; border-bottom: 1px solid var(--line-dark); }
+.ds-stats dt { font: 500 2.25rem/1 var(--serif); letter-spacing: -0.02em; color: var(--white); }
+@media (min-width: 640px) { .ds-stats dt { font-size: 3rem; } }
+.ds-stats dd { margin: var(--s-75) 0 0; font-size: .875rem; line-height: 1.25rem; color: var(--mut-dark); }
+.ds.also { background: var(--paper-2); }
+.cap-grid.one { grid-template-columns: 1fr; }
+
+/* Profile page */
+.profile .intro { margin-top: var(--s-300); font-size: 1.125rem; line-height: 1.75rem; }
+.profile h3 { margin-top: var(--s-400); font-size: 1.25rem; line-height: 1.75rem; }
+.profile ul, .profile ol { padding-left: var(--s-300); }
+.profile .case-facts { margin-top: var(--s-300); }
+.profile .pubs li { margin-top: var(--s-200); }
+.profile .pubs i { font-style: normal; color: var(--mut); }
+@media (min-width: 1100px) { .ds.also { grid-column: span 2; } }
