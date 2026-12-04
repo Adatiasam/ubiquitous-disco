@@ -470,7 +470,3 @@ ul.proof li { margin: 0; }
 .profile .pubs li { margin-top: var(--s-200); }
 .profile .pubs i { font-style: normal; color: var(--mut); }
 @media (min-width: 1100px) { .ds.also { grid-column: span 2; } }
-.dept { margin-top: var(--s-500); }
-.dept-name { font-size: .875rem; line-height: 1.25rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); margin-bottom: var(--s-200); font-family: inherit; }
-.person h3 a { color: inherit; text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .3s; }
-.person h3 a:hover, .person h3 a:focus-visible { background-size: 100% 1px; }
