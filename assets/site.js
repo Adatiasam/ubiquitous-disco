@@ -99,6 +99,7 @@
     function showSuccess(animate) {
       var reveal = function () {
         form.hidden = true; form.classList.remove('leaving');
+        var sn = document.getElementById('sample-note'); if (sn) sn.hidden = true;
         success.classList.add('show');
         success.focus({ preventScroll: true });
         // Keep the thank you card in view below the floating header
@@ -132,6 +133,19 @@
       form.elements[n].addEventListener('blur', function (e) { if (e.relatedTarget === btn) return; if (form.elements[n].value) check(n); });
       form.elements[n].addEventListener('input', function () { if (form.elements[n].getAttribute('aria-invalid') === 'true') check(n); });
     });
+    function submitLabel() { return form.elements.engagement.value === 'Request a sample' ? 'Request a sample' : 'Request a feasibility review'; }
+    form.elements.engagement.addEventListener('change', function () { btnLabel.textContent = submitLabel(); });
+    var sampleNote = document.getElementById('sample-note');
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-sample]');
+      if (!a) return;
+      var f = form.elements, name = a.getAttribute('data-sample');
+      f.engagement.value = 'Request a sample';
+      if (a.getAttribute('data-modality')) f.modality.value = a.getAttribute('data-modality');
+      if (!f.brief.value.trim() || /^Sample request: /.test(f.brief.value)) f.brief.value = 'Sample request: ' + name + '\n';
+      btnLabel.textContent = submitLabel();
+      if (sampleNote) { sampleNote.textContent = 'Requesting a sample of ' + name + '. Tell us your use case and we will send a representative deidentified sample.'; sampleNote.hidden = false; }
+    });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var ok = Object.keys(rules).map(check).every(Boolean);
@@ -145,7 +159,7 @@
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
           access_key: f.access_key.value,
-          subject: 'Physeia Data Labs feasibility request: ' + (f.company.value || f.name.value),
+          subject: 'Physeia Data Labs ' + (f.engagement.value === 'Request a sample' ? 'sample request' : 'feasibility request') + ': ' + (f.company.value || f.name.value),
           from_name: f.from_name.value, replyto: f.email.value,
           name: f.name.value, email: f.email.value, company: f.company.value, country: f.country.value,
           data_type: f.modality.value, intended_use: f.use.value, engagement: f.engagement.value,
@@ -159,7 +173,7 @@
         var why = err && err.message && err.message !== 'rejected' && !/fetch|network|json/i.test(err.message) ? ' (' + err.message + ')' : '';
         status.className = 'form-status error';
         status.textContent = 'We could not send your brief. Please try again, or email hello@physeiadatalab.com.' + why;
-      }).finally(function () { btn.disabled = false; btnLabel.textContent = 'Request a feasibility review'; });
+      }).finally(function () { btn.disabled = false; btnLabel.textContent = submitLabel(); });
     });
   }
 

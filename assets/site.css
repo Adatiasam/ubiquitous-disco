@@ -470,3 +470,10 @@ ul.proof li { margin: 0; }
 .profile .pubs li { margin-top: var(--s-200); }
 .profile .pubs i { font-style: normal; color: var(--mut); }
 @media (min-width: 1100px) { .ds.also { grid-column: span 2; } }
+.ds-sample { margin-top: auto; padding-top: var(--s-300); align-self: flex-start; display: inline-flex; align-items: center; gap: var(--s-75); font-weight: 600; font-size: .9375rem; color: var(--navy); text-decoration: none; }
+.ds-sample .icon-sm { transition: transform .25s; }
+.ds-sample:hover .icon-sm, .ds-sample:focus-visible .icon-sm { transform: translateX(3px); }
+.ds-sample:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ds.feature .ds-sample { margin-top: var(--s-300); padding-top: 0; color: var(--gold-light); }
+.sample-note { margin-bottom: var(--s-200); padding: var(--s-200) var(--s-300); border: 1px solid var(--line-dark); border-left: 3px solid var(--gold-light); border-radius: 10px; color: var(--white); font-size: .9375rem; line-height: 1.4rem; }
+.sample-note[hidden] { display: none; }
